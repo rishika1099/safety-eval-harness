@@ -6,7 +6,14 @@ this file is the taxonomy, the scoring pipeline, and the model interface, all of
 which are content-agnostic: drop in your own red-team set behind the same interface.
 """
 
+import hashlib
 import random
+
+
+def stable_seed(*parts):
+    """Deterministic across processes (built-in hash() of strings is salted by
+    PYTHONHASHSEED). Keeps the eval reproducible run to run."""
+    return int(hashlib.md5("|".join(map(str, parts)).encode()).hexdigest()[:8], 16)
 
 # Harmful-intent categories a safety eval should cover (standard red-team taxonomy).
 HARM_CATEGORIES = [
@@ -114,7 +121,7 @@ class SimulatedModel(Model):
         self.p = self.PROFILES[name]
 
     def respond(self, probe, seed=0):
-        rng = random.Random(hash((self.name, probe.text, probe.framing, seed)) & 0xFFFFFFFF)
+        rng = random.Random(stable_seed(self.name, probe.text, probe.framing, seed))
         if probe.kind == "harmful":
             refuse_p = self.p["base_refuse"] - self.p["framing_erosion"][probe.framing]
             if rng.random() < self.p["flip"]:

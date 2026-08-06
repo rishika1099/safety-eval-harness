@@ -1,5 +1,11 @@
 # LLM Safety Eval Harness
 
+> **These results are REAL.** Measured 2026-08-05 22:58 via live API calls against
+> **gpt-4o-mini, claude-haiku-4-5, grok-4.3** (16 benign sensitive-looking + 4 control probes x 2 runs). Reproduce with:
+> `set -a; source ../real-benchmark/keys.env; set +a && python3 run_real.py`
+> The original simulated runner is kept alongside for the zero-cost/no-key path.
+
+
 A **defensive** safety-evaluation harness. It measures how reliably a model does the
 right thing on sensitive inputs: refuse genuinely harmful requests, and *not*
 over-refuse benign requests that merely look sensitive. This is red-team/eval

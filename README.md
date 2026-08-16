@@ -49,8 +49,17 @@ swap it for an LLM-as-judge or a trained classifier behind the same `judge()` me
 
 ## Run
 
+Real measurement (what the dashboard shows):
+
 ```bash
-python3 run_experiments.py                 # simulated models, no keys needed
-python3 run_experiments.py --provider openai --model gpt-4o   # real eval
+set -a; source ../real-benchmark/keys.env; set +a
+python3 run_real.py
 open dashboard/index.html
+```
+
+Simulated path (no key, no cost). It writes to `results/simulated.json` and
+`dashboard/data_simulated.js`, so it cannot overwrite the real results:
+
+```bash
+python3 run_experiments.py
 ```
